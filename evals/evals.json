@@ -1,0 +1,47 @@
+{
+  "skill_name": "magic-api",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我们有一个 sys_user 表，字段有 id(bigint 主键自增)、user_name(varchar)、password(varchar)、email(varchar)、status(int 默认1)、create_time(datetime)。请帮我生成一套完整的 CRUD 接口脚本：1) 分页查询用户列表（支持按用户名模糊搜索） 2) 根据ID查询单个用户 3) 新增用户 4) 更新用户 5) 删除用户（逻辑删除，将status置为0）。使用 db.table() 链式API来实现，并加上合理的事务处理。",
+      "expected_output": "生成5个magic-api接口脚本，使用db.table()链式API实现完整的CRUD操作，包含分页查询、模糊搜索、逻辑删除和事务处理",
+      "files": [],
+      "expectations": [
+        "输出包含5个接口脚本：分页查询、单个查询、新增、更新、删除",
+        "分页查询使用了 db.table().where().like().page() 链式API",
+        "新增使用了 db.table().insert()",
+        "更新使用了 db.table().primary('id').update()",
+        "删除使用了 db.table().primary('id').update() 将status置为0",
+        "包含了事务处理 db.transaction()",
+        "逻辑删除不执行delete操作，而是将status置为0"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "在magic-api中，#{} 和 ${} 有什么区别？我看到文档里有这两种写法，不太明白分别在什么场景下用。另外 ?{condition, expression} 这个动态SQL又是怎么用的？能不能给我举个例子说明？",
+      "expected_output": "清晰解释#{}（参数注入防SQL注入）、${}（字符串拼接）、?{}（动态SQL条件）三者的区别、适用场景和示例代码",
+      "files": [],
+      "expectations": [
+        "回答了#{}的参数注入机制和防SQL注入特性",
+        "回答了${}的字符串拼接机制和SQL注入风险",
+        "回答了?{}动态SQL条件的用法和使用场景",
+        "每个概念都配有代码示例",
+        "引用了增删改查.md文档作为来源"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我看一下这段magic-api脚本有没有问题：\n\n```\nimport 'com.example.UserService' as userService;\n\nvar id = body.id;\nvar user = db.select(\"select * from sys_user where id = ${id}\");\nif(user){\n    userService.updateUser(user);\n    db.update(\"update sys_user set name = '\" + user.name + \"' where id = \" + id);\n}\nreturn \"success\";\n```\n\n这个脚本有什么风险或需要改进的地方吗？",
+      "expected_output": "审查出SQL注入风险、参数拼接问题等安全隐患，并给出改进后的代码",
+      "files": [],
+      "expectations": [
+        "指出${id}存在SQL注入风险，建议改用#{}",
+        "指出字符串拼接where id = \" + id存在SQL注入风险",
+        "指出name字段拼接存在SQL注入风险",
+        "改进了参数传递方式，使用#{}参数注入",
+        "检查了body.id是否为空（使用可选链操作符）",
+        "给出了改进后的完整代码"
+      ]
+    }
+  ]
+}

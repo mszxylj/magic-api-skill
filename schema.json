@@ -1,0 +1,25 @@
+{
+  "name": "magic-api",
+  "version": "1.3",
+  "title": "Magic-API 综合开发助手",
+  "description": "Magic-API 综合开发助手 — 基于本地 Magic-API 文档提供脚本语法查询、CRUD/数据库接口代码生成、接口脚本审查、模块/函数/扩展方法速查、以及开发排错指导。",
+  "owner": {
+    "name": "yellow_sword",
+    "url": "https://gitee.com/yellow_sword"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/yellow_sword/magic-api-skill.git"
+  },
+  "entry": "SKILL.md",
+  "keywords": ["magic-api"],
+  "categories": ["code-gen", "qa", "code-review", "reference"],
+  "plugins": [
+    {
+      "name": "magic-api",
+      "type": "skill",
+      "entry": "SKILL.md",
+      "description": "Magic-API 综合开发助手"
+    }
+  ]
+}
